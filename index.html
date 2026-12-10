@@ -717,7 +717,7 @@ $('#rdel').onclick=()=>{modal(`<h3>기록을 모두 지울까요?</h3><p>이 기
 
 /* ---------- 자동 제출 (교사의 구글 시트) ---------- */
 // 수업용 기본 수집 주소. 비워 두면 교사용 탭의 「자동 수집 설정」이나 학생용 링크(?api=)로 정한다.
-const DEFAULT_API='';
+const DEFAULT_API='https://script.google.com/macros/s/AKfycbw66Yq53v1X6f84jkcLfSx65oNjus-TmxI1XjBm_eDdaIWianIyBlxg46SZN-VUac7Ahw/exec';
 {const p=new URLSearchParams(location.search);if(p.get('class')){store.set('imd.cls',p.get('class').slice(0,20));$('#pcls').value=store.get('imd.cls','')}if(p.get('api')&&/^https:\/\/script\.google\.com\//.test(p.get('api')))store.set('imd.api',p.get('api'))}
 const apiUrl=()=>String(store.get('imd.api','')||DEFAULT_API).trim();
 const devId=()=>{let d=store.get('imd.dev','');if(!d){d=Math.random().toString(36).slice(2,10);store.set('imd.dev',d)}return d};
