@@ -894,14 +894,19 @@ $('#tsample').onclick=()=>{const T=TAGS,rnd=(s=>()=>(s=(s*16807)%2147483647)/214
  renderClass(ex,'예시 데이터(가상의 학생 8명)예요.');
  const M2=['세포독성 T림프구. 바이러스는 세포 안에 숨어서 대식세포와 항체가 닿지 않는다.','Tc가 감염된 세포를 파괴했다.','항체가 막았다.'],M3=['W5의 세균 A는 잠복기가 짧고 최고 농도가 높았다. W2 때 생긴 기억세포가 빠르게 형질세포로 분화했기 때문이다. W4의 세균 B는 처음이라 1차 반응이었다.','W5가 더 빨리 항체가 생겼다.','',];
  renderActs(['1번','2번','3번','4번','5번','6번','7번','8번'].map((n,i)=>({name:n,group:(1+i%4)+'모둠',act:{m1:i%3===2?['보조 T림프구','대식세포','B림프구']:['대식세포','보조 T림프구','B림프구'],m1ok:i%3!==2,m1t:'항원 제시를 받아야 활성화되기 때문',m2:M2[i%3],m3:M3[i%3],m4c:i%4===3?'안 맞힌다':'맞힌다',m4:i%4===3?'이미 V 백신을 맞았으니까':'V′는 항원이 달라 V의 기억세포가 알아보지 못한다.',cmp:[6+i%4,9],hist:[{w:2,k:'A',sec:false,lag:7,peak:58},{w:5,k:'A',sec:true,lag:1.2,peak:100}]}})),true)};
+// 시트의 반 값을 '2-1' 꼴로 되돌린다. 예전 앱이 보낸 '2-1'은 시트가 날짜(2월 1일)로 바꿔 저장했으므로 한국 시간의 월-일로 복원한다.
+function normCls(v){const t=String(v==null?'':v).trim();if(!t)return '';
+ if(/^\d{4}-\d{2}-\d{2}T/.test(t)){const d=new Date(new Date(t).getTime()+9*36e5);return (d.getUTCMonth()+1)+'-'+d.getUTCDate()}
+ return t.replace(/반$/,'')}
 $('#tload').onclick=async()=>{const api=apiUrl(),key=teacherKey(),cls=$('#tcls').value.trim(),msg=t=>$('#tlmsg').textContent=t;
  if(!api||!key){msg('아래 「자동 수집 설정」에서 웹 앱 URL과 교사 키를 먼저 저장해 주세요.');$('#tsetup').scrollIntoView({behavior:'smooth'});return}
  msg('불러오는 중…');
- try{const res=await fetch(api+'?key='+encodeURIComponent(key)+'&cls='+encodeURIComponent(sheetCls(cls)));const j=await res.json();
+ try{const res=await fetch(api+'?key='+encodeURIComponent(key));const j=await res.json(); // 모두 받아 와서 반을 바로잡은 뒤 여기서 거른다
   if(!j.ok){msg(j.error==='key'?'교사 키가 맞지 않아요. Apps Script의 TEACHER_KEY와 같은지 확인하세요.':'불러오지 못했어요: '+(j.error||''));return}
-  const byId=new Map();for(const r of j.rows||[])byId.set(r.id||Math.random(),r); // 같은 기록을 다시 보낸 경우 마지막 것을 쓴다
-  const all=[...byId.values()];renderActs(all.filter(r=>r.type==='act'));
-  msg('');renderClass(all.filter(r=>r.type!=='act'&&r.type!=='word'&&r.type!=='post'&&r.type!=='cmt'),`${cls?cls+'반 ':'모든 반 '}결과 ${byId.size}건 · ${new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})} 기준`)}
+  const byId=new Map();for(const r of j.rows||[]){const c=normCls(r.cls);if(cls&&c!==cls)continue;
+   byId.set(r.id||Math.random(),{...r,cls:c,name:cls?String(r.name||'이름 없음'):`${c?c+'반':'반 미정'} ${r.name||'이름 없음'}`})} // 같은 기록을 다시 보낸 경우 마지막 것을 쓴다
+  const all=[...byId.values()],res2=all.filter(r=>r.type==='game'||r.type==='prac'),acts=all.filter(r=>r.type==='act');renderActs(acts);
+  msg('');renderClass(res2,`${cls?cls+'반 ':'모든 반 '}게임·연습 결과 ${res2.length}건, 미션 노트 ${acts.length}건 · ${new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})} 기준`)}
  catch(e){msg('불러오지 못했어요. 웹 앱 URL과 인터넷 연결을 확인하세요.')}};
 
 /* ---------- 교사용: 자동 수집 설정 ---------- */
