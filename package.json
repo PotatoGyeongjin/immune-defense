@@ -42,7 +42,8 @@
     "publish": {
       "provider": "github",
       "owner": "PotatoGyeongjin",
-      "repo": "immune-defense"
+      "repo": "immune-defense",
+      "releaseType": "release"
     }
   },
   "devDependencies": {
