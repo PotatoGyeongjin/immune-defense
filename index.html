@@ -719,6 +719,9 @@ $('#rdel').onclick=()=>{modal(`<h3>기록을 모두 지울까요?</h3><p>이 기
 // 수업용 기본 수집 주소. 비워 두면 교사용 탭의 「자동 수집 설정」이나 학생용 링크(?api=)로 정한다.
 const DEFAULT_API='https://script.google.com/macros/s/AKfycbw66Yq53v1X6f84jkcLfSx65oNjus-TmxI1XjBm_eDdaIWianIyBlxg46SZN-VUac7Ahw/exec';
 {const p=new URLSearchParams(location.search);if(p.get('class')){store.set('imd.cls',p.get('class').slice(0,20));$('#pcls').value=store.get('imd.cls','')}if(p.get('api')&&/^https:\/\/script\.google\.com\//.test(p.get('api')))store.set('imd.api',p.get('api'))}
+// 시연용 기본 교사 키 (실제 수업에서는 Apps Script의 TEACHER_KEY와 함께 바꾸세요)
+const DEFAULT_KEY='1234';
+const teacherKey=()=>String(store.get('imd.tkey','')||DEFAULT_KEY);
 const apiUrl=()=>String(store.get('imd.api','')||DEFAULT_API).trim();
 const devId=()=>{let d=store.get('imd.dev','');if(!d){d=Math.random().toString(36).slice(2,10);store.set('imd.dev',d)}return d};
 const payload=(type,r)=>({type,id:r.uid,cls:store.get('imd.cls','')||'',name:r.name||'이름 없음',group:r.group||'',win:!!r.win,cleared:r.cleared||0,score:r.score||0,qc:r.qc??r.c??0,qt:r.qt??r.t??0,tags:r.tags||{},refl:r.refl||''});
@@ -750,7 +753,7 @@ function renderClass(entries,label){const out=$('#tout');
  const m=merge(S),tags=TAGS.filter(t=>m[t]).concat(Object.keys(m).filter(t=>!TAGS.includes(t)));
  const weakOf=s=>tags.filter(t=>{const p=pct(s.tags[t]);return p!=null&&p<.6}).sort((a,b)=>pct(s.tags[a])-pct(s.tags[b]));
  const nWeak=t=>S.filter(s=>{const p=pct(s.tags[t]);return p!=null&&p<.6}).length;
- const top=tags.map(t=>[t,pct(m[t]),nWeak(t)]).sort((a,b)=>a[1]-b[1]).slice(0,3);
+ const top=tags.map(t=>[t,pct(m[t]),nWeak(t)]).filter(x=>x[1]<.8||x[2]>0).sort((a,b)=>a[1]-b[1]).slice(0,3);
  const cell=v=>{const p=pct(v);if(p==null)return '<td class="mut">–</td>';const c=p<.6?'lo':p<.8?'mid':'hi';return `<td class="${c}" title="${v[0]}/${v[1]}">${Math.round(p*100)}%</td>`};
  const refl=S.filter(s=>s.refl);
  out.innerHTML=`${label?`<p class="mut" style="margin-top:12px">${esc(label)}</p>`:''}
@@ -771,7 +774,7 @@ $('#tsample').onclick=()=>{const T=TAGS,rnd=(s=>()=>(s=(s*16807)%2147483647)/214
    ex.push({type:'game',name:n,group:(1+i%4)+'모둠',win:i%3!==1,cleared:i%3===1?5:8,score:2000+i*150,tags,refl:i%2?'':'2차 반응은 기억세포가 형질세포로 빨리 분화해 W5 잠복기가 1.2초로 짧았다.'})}
   if(i%2){const tags={};tags[weak[0]]=[Math.floor(rnd()*3),5];ex.push({type:'prac',name:n,group:(1+i%4)+'모둠',tags})}});
  renderClass(ex,'예시 데이터(가상의 학생 8명)예요.')};
-$('#tload').onclick=async()=>{const api=apiUrl(),key=store.get('imd.tkey',''),cls=$('#tcls').value.trim(),msg=t=>$('#tlmsg').textContent=t;
+$('#tload').onclick=async()=>{const api=apiUrl(),key=teacherKey(),cls=$('#tcls').value.trim(),msg=t=>$('#tlmsg').textContent=t;
  if(!api||!key){msg('아래 「자동 수집 설정」에서 웹 앱 URL과 교사 키를 먼저 저장해 주세요.');$('#tsetup').scrollIntoView({behavior:'smooth'});return}
  msg('불러오는 중…');
  try{const res=await fetch(api+'?key='+encodeURIComponent(key)+'&cls='+encodeURIComponent(cls));const j=await res.json();
@@ -783,7 +786,7 @@ $('#tload').onclick=async()=>{const api=apiUrl(),key=store.get('imd.tkey',''),cl
 /* ---------- 교사용: 자동 수집 설정 ---------- */
 function updLink(){const cls=$('#tcls').value.trim(),api=$('#tapi').value.trim();const u=new URL(location.href.split('#')[0].split('?')[0]);
  if(cls)u.searchParams.set('class',cls);if(api&&api!==DEFAULT_API)u.searchParams.set('api',api);$('#tlink').value=u.toString()}
-function cfgInit(){$('#tapi').value=store.get('imd.api','')||DEFAULT_API;$('#tkey').value=store.get('imd.tkey','')||'';if(!$('#tcls').value)$('#tcls').value=store.get('imd.tcls','')||'';updLink()}
+function cfgInit(){$('#tapi').value=store.get('imd.api','')||DEFAULT_API;$('#tkey').value=teacherKey();if(!$('#tcls').value)$('#tcls').value=store.get('imd.tcls','')||'';updLink()}
 $('#tcls').addEventListener('input',()=>{store.set('imd.tcls',$('#tcls').value.trim());updLink()});
 $('#tapi').addEventListener('input',updLink);
 $('#tsavecfg').onclick=()=>{const api=$('#tapi').value.trim();if(api&&!/^https:\/\/script\.google\.com\//.test(api)){$('#tcfgmsg').textContent='웹 앱 URL은 https://script.google.com/ 으로 시작해요.';return}
