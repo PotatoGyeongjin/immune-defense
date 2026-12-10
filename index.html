@@ -38,11 +38,20 @@ input,textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-r
 .top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
 .top h1{font-size:40px}.top .sub{font-size:14px;opacity:.85;margin:2px 0 10px}
 .tabs{display:flex;flex-wrap:wrap;gap:4px}
+.top .wrap{position:relative}
+.mebtn{position:absolute;top:0;right:0;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 6px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff6fa;font-size:14px}
+.mebtn:hover{background:rgba(255,255,255,.22)}
+.mebtn .av{width:28px;height:28px;border-radius:50%;background:#fff6fa;color:var(--plum);display:grid;place-items:center}
+.mebtn .av svg{width:18px;height:18px}
+@media(max-width:600px){.mebtn .lb{display:none}.mebtn{padding:0 6px}.top h1{font-size:34px}}
+.pf{display:grid;gap:10px}.pf .two3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pf label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 .tabs a{color:#fbe3ee;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500;min-height:44px}
 .tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
   <div><h1>면역 디펜스</h1><p class="sub">고등학교 2학년 생명과학 · 방어 작용 · 우리 몸의 면역 세포로 병원체를 막아라</p></div>
+  <button class="mebtn" id="mebtn" aria-label="내 정보 바꾸기"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg></span><span class="lb" id="melb">내 정보</span></button>
   <nav class="tabs" aria-label="메뉴"><a href="#game">게임</a><a href="#guide">면역 도감</a><a href="#practice">개념 연습</a><a href="#share">함께하기</a><a href="#records">나의 기록</a><a href="#teacher">교사용</a></nav>
 </div></header>
 
@@ -68,6 +77,18 @@ input,textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-r
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #sel p{font-size:14px}
+.wv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.wv .card{display:grid;gap:8px;align-content:start}
+.wv h3{font-size:19px}.wv h3 small{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--mut);margin-left:6px}
+.wv .now{border-color:var(--acc)}
+.pt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.pt canvas{width:44px;height:44px;background:#3a1430;border-radius:10px}
+.pt b{font-size:15px}.pt .n{color:var(--mut);font-weight:400;font-size:13.5px;margin-left:4px}
+.pt ul{margin:2px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}
+.pt .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.pt .tg{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pt .tg.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pt .tg.warn{border-color:var(--warn);color:var(--warn)}
 </style>
 <main>
 <section id="v-game" class="view">
@@ -78,11 +99,7 @@ input,textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-r
         <h2>몸을 지켜라!</h2>
         <p>피부 상처로 들어온 병원체가 혈관을 따라 온몸으로 퍼지려 해요. 면역 세포를 배치해 막아 보세요.</p>
         <ol><li>웨이브 1은 <b>비특이적 방어</b>만으로 막아요(대식세포만 배치 가능). 대식세포가 병원체를 먹으면 <b>항원 제시</b>가 일어나요.</li><li>그 뒤 <b>보조 T림프구</b> 근처의 B림프구·세포독성 T림프구가 활성화돼요.</li><li>웨이브가 끝날 때마다 퀴즈를 맞히면 ATP를 더 받아요. 아래 <b>항체 농도 그래프</b>를 꼭 관찰하세요!</li></ol>
-        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0 8px">
-          <label class="mut" for="pcls" style="color:#f3d6e4">반</label><label class="mut" for="pname" style="color:#f3d6e4">번호 (실명 대신)</label>
-          <input id="pcls" maxlength="20" placeholder="예: 2-3"><input id="pname" maxlength="20" placeholder="예: 12번">
-        </div>
-        <label class="mut" for="pgroup" style="color:#f3d6e4">모둠</label><input id="pgroup" maxlength="12" placeholder="예: 3모둠">
+        <div class="row" style="margin-bottom:10px;justify-content:space-between;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 12px"><span id="pme" style="font-weight:700"></span><button id="pmechg" style="min-height:36px;font-size:14px">바꾸기</button></div>
         <button class="pri" id="go" style="width:100%">게임 시작</button>
       </div></div>
     </div>
@@ -91,6 +108,7 @@ input,textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-r
       <button id="pbtn">일시정지</button><button id="sbtn">속도 1배</button>
       <div class="nx" id="next"></div>
     </div>
+    <div class="wv" id="wvinfo"></div>
   </div>
   <aside class="side">
     <div class="card stats">
@@ -98,11 +116,11 @@ input,textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-r
       <div class="hpbar"><i id="s-hpb" style="width:100%"></i></div>
       <div><b id="s-wave">0/8</b><span>클리어한 웨이브</span></div><div><b id="s-kill">0</b><span>제거한 병원체</span></div>
     </div>
-    <div class="card"><div class="row" style="justify-content:space-between"><h3>혈중 항체 농도</h3><button id="gsave" style="min-height:34px;font-size:13px;padding:0 10px">그래프 이미지 저장</button></div><div class="fig" id="abfig"><canvas id="abg"></canvas></div><div class="leg" id="leg"></div></div>
     <div class="card"><h3 style="margin-bottom:8px">면역 세포 배치</h3><div class="cells" id="cells"></div>
       <p class="mut" style="margin-top:8px">버튼을 누른 뒤 게임판의 빈 칸을 누르세요. 놓인 세포를 누르면 상태를 볼 수 있어요.</p>
       <button id="vbtn" style="width:100%;margin-top:4px">백신 접종 (60 ATP)</button>
     </div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>혈중 항체 농도</h3><button id="gsave" style="min-height:34px;font-size:13px;padding:0 10px">그래프 이미지 저장</button></div><div class="fig" id="abfig"><canvas id="abg"></canvas></div><div class="leg" id="leg"></div></div>
     <div class="card"><h3 style="margin-bottom:6px">기억세포</h3><div class="chips" id="memchips"></div></div>
     <div class="card" id="sel" hidden></div>
   </aside>
@@ -224,7 +242,7 @@ td.n{text-align:right;white-space:nowrap}
 <section id="v-share" class="view" hidden>
 <div class="band"><div class="wrap">
   <h2>함께하기</h2>
-  <p class="mut">같은 반 친구들과 생각을 나누는 곳이에요. <b id="scls">반을 아직 정하지 않았어요.</b> <span id="sclsbox" hidden><input id="sclsin" placeholder="반 (예: 2-3)" maxlength="20" style="width:9em;display:inline-block;min-height:38px"> <button id="sclsok" style="min-height:38px">반 정하기</button></span></p>
+  <p class="mut">같은 반 친구들과 생각을 나누는 곳이에요. <b id="scls">반을 아직 정하지 않았어요.</b> <button id="sclsok" style="min-height:36px;font-size:14px">내 정보 바꾸기</button></p>
   <h3 style="margin-top:20px">도입 · 단어 구름</h3>
   <p style="font-size:17px;margin-top:4px"><b>독감은 해마다 걸리는데, 수두는 왜 보통 한 번만 걸릴까요?</b><br>우리 몸이 병원체를 막는 방법으로 떠오르는 낱말을 하나씩 보내세요. 여러 명이 보낸 낱말일수록 크게 보여요.</p>
   <div class="row" style="margin-top:8px"><div style="flex:0 1 240px"><input id="sword" maxlength="12" placeholder="예: 백혈구"></div><button class="pri" id="swordok">보내기</button><button id="sref">새로 고침</button><span class="mut" id="swmsg"></span></div>
@@ -266,7 +284,7 @@ td.n{text-align:right;white-space:nowrap}
 <div class="band"><div class="wrap">
   <h2>학급 결과 분석</h2>
   <p class="mut">학생이 게임이나 개념 연습을 마치면 결과가 <b>구글 시트로 자동 제출</b>돼요(아래 「자동 수집 설정」 필요). 반을 고르고 불러오면 학생별 취약 개념을 한눈에 볼 수 있어요.</p>
-  <div class="row" style="margin-top:10px"><div style="flex:0 1 160px"><input id="tcls" placeholder="반 (예: 2-3)" maxlength="20"></div><button class="pri" id="tload">학급 결과 불러오기</button><button id="tsample">예시 데이터 보기</button><span class="mut" id="tlmsg"></span></div>
+  <div class="row" style="margin-top:10px"><div style="flex:0 1 160px"><label for="tcls" class="mut" hidden>반</label><select id="tcls" aria-label="반"><option value="">모든 반</option><option>2-1</option><option>2-2</option><option>2-3</option><option>2-4</option><option>2-5</option></select></div><button class="pri" id="tload">학급 결과 불러오기</button><button id="tsample">예시 데이터 보기</button><span class="mut" id="tlmsg"></span></div>
   <div id="tout"></div>
   <div id="tact"></div>
   <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:500">결과 코드로 분석하기 (자동 수집을 쓰지 않을 때)</summary>
@@ -625,7 +643,20 @@ const locked=k=>k!=='mac'&&G&&G.wave<1;
 cellsEl.innerHTML=Object.entries(CELLS).map(([k,c])=>`<button class="cb" data-k="${k}" aria-pressed="false"><canvas width="88" height="88"></canvas><span><b>${c.name}</b><small>${c.role}</small></span><span class="cost">${c.cost}</span></button>`).join('');
 cellsEl.querySelectorAll('.cb').forEach(b=>{const g=b.querySelector('canvas').getContext('2d');g.scale(2,2);sprite(g,b.dataset.k,22,21,17,0);
  b.addEventListener('click',()=>{if(!G||G.over)return;G.pick=G.pick===b.dataset.k?null:b.dataset.k;G.sel=null;ui()})});
-function ui(){if(!G)return;$('#s-hp').textContent=G.lives;$('#s-hpb').style.width=G.lives/20*100+'%';$('#s-hpb').style.background=G.lives>10?'var(--ok)':'var(--warn)';
+// 다음(진행 중) 웨이브 병원체의 특성: 대처 방법을 미리 생각하게 한다
+const TRAIT={A:['세포 밖 체액을 따라 이동','대식세포가 잡아먹을 수 있어요','특이적 방어: 세균 A 항체'],
+ B:['체력이 높고 느려요','대식세포만으로는 오래 걸려요','세균 A 항체는 듣지 않아요(항원-항체 특이성) → B 항체 필요'],
+ V:['빠르고 체력은 낮아요','입구를 지나자마자 몸의 세포 안으로 숨어 감염 세포가 돼요','감염 세포에는 대식세포·항체가 닿지 않아요 → 세포독성 T림프구'],
+ W:['V가 변이한 바이러스예요','항원이 달라 V의 기억세포·항체로는 못 막아요','세포 안으로 숨어요 → 세포독성 T림프구, 미리 V′ 백신']};
+function wcard(i,now){const w=WAVES[i];if(!w)return '';const cnt={};w.g.forEach(([k,n])=>cnt[k]=(cnt[k]||0)+n);
+ return `<div class="card${now?' now':''}"><h3>${now?'지금':'다음'} · 웨이브 ${i+1}<small>병원체 ${Object.values(cnt).reduce((a,b)=>a+b,0)}마리</small></h3>${Object.entries(cnt).map(([k,n])=>{const p=PATHO[k],mem=!!G.memory[k];
+  return `<div class="pt"><canvas width="88" height="88" data-p="${k}"></canvas><div><b>${p.name}</b><span class="n">× ${n}</span><div class="tags"><span class="tg">${p.kind==='vir'?'바이러스':'세균'}</span><span class="tg ${mem?'on':''}">${mem?'기억세포 있음 → 2차 반응':'기억세포 없음 → 1차 반응'}</span>${p.kind==='vir'?'<span class="tg warn">세포 안으로 숨음</span>':''}</div><ul>${TRAIT[k].map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`}).join('')}</div>`}
+let wvKey='';
+function waveInfo(){const el=$('#wvinfo');if(!G||G.over){if(wvKey!=='x'){el.innerHTML='';wvKey='x'}return}
+ const i=G.wave,key=[i,G.inWave,JSON.stringify(G.memory)].join('|');if(key===wvKey)return;wvKey=key;
+ el.innerHTML=G.inWave?wcard(i,true)+wcard(i+1,false):wcard(i,false);
+ el.querySelectorAll('canvas[data-p]').forEach(c=>{const g=c.getContext('2d');g.scale(2,2);sprite(g,c.dataset.p,22,21,15,0)})}
+function ui(){if(!G)return;waveInfo();$('#s-hp').textContent=G.lives;$('#s-hpb').style.width=G.lives/20*100+'%';$('#s-hpb').style.background=G.lives>10?'var(--ok)':'var(--warn)';
  $('#s-atp').textContent=Math.floor(G.atp);$('#s-wave').textContent=G.wave+'/'+WAVES.length;$('#s-kill').textContent=G.kills;
  cellsEl.querySelectorAll('.cb').forEach(b=>{const k=b.dataset.k,lk=locked(k);b.setAttribute('aria-pressed',G.pick===k);b.disabled=G.over||lk||G.atp<CELLS[k].cost&&G.pick!==k;
   const sm=b.querySelector('small'),txt=lk?'웨이브 1을 막은 뒤 쓸 수 있어요 (특이적 방어)':CELLS[k].role;if(sm.textContent!==txt)sm.textContent=txt});
@@ -718,8 +749,8 @@ function finishGame(win){const qc=G.quiz.filter(q=>q.ok).length,qt=G.quiz.length
 async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg||'복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();
  if(ok)toast(msg||'복사했어요');else{const wasOpen=modalOpen;const old=$('#mbox').innerHTML;modal(`<h3>아래 내용을 직접 복사하세요</h3><textarea rows="8" readonly>${esc(text)}</textarea><div class="row"><button class="pri" data-close>닫기</button></div>`);if(wasOpen)void old}}}
 
-$('#go').onclick=()=>{const n=$('#pname').value.trim()||'이름 없음',gp=$('#pgroup').value.trim(),cl=$('#pcls').value.trim();store.set('imd.me',{n,gp});store.set('imd.cls',cl);$('#start').hidden=true;newGame(n,gp)};
-{const me=store.get('imd.me',null);if(me){$('#pname').value=me.n||'';$('#pgroup').value=me.gp||''}$('#pcls').value=store.get('imd.cls','')||''}
+$('#go').onclick=()=>{if(!hasMe()){profile(true);return}const m=store.get('imd.me',{});$('#start').hidden=true;newGame(m.n,m.gp||'')};
+$('#pmechg').onclick=()=>profile(false);
 
 /* ---------- 도감 ---------- */
 const GUIDE=[
@@ -781,10 +812,27 @@ $('#rcsv').onclick=()=>{const a=store.get('imd.rec',[]);copy(['날짜,이름,모
 $('#rcodes').onclick=()=>{const a=store.get('imd.rec',[]);if(!a.length){toast('기록이 없어요');return}copy(a.map(codeOf).join('\n'),'결과 코드를 복사했어요')};
 $('#rdel').onclick=()=>{modal(`<h3>기록을 모두 지울까요?</h3><p>이 기기에 저장된 플레이 기록, 성찰, 개념 연습 기록이 모두 사라져요.</p><div class="row"><button class="pri" id="delok">모두 지우기</button><button data-close>취소</button></div>`);$('#delok').onclick=()=>{store.set('imd.rec',[]);store.set('imd.prac',[]);store.set('imd.qseen',[]);closeModal();renderRecords();toast('기록을 지웠어요')}};
 
+/* ---------- 내 정보 (반·번호·모둠): 처음 접속할 때 고르고, 오른쪽 위 버튼으로 바꾼다 ---------- */
+const CLASSES=['2-1','2-2','2-3','2-4','2-5'],NUMS=Array.from({length:25},(_,i)=>(i+1)+'번'),GROUPS=Array.from({length:8},(_,i)=>(i+1)+'모둠');
+const hasMe=()=>{const m=store.get('imd.me',null);return !!(m&&NUMS.includes(m.n)&&CLASSES.includes(store.get('imd.cls','')))};
+function meLabel(){if(!hasMe())return '';const m=store.get('imd.me',{});return `${store.get('imd.cls','')}반 ${m.n}${m.gp?' · '+m.gp:''}`}
+function renderMe(){const t=meLabel();$('#melb').textContent=t||'내 정보';$('#pme').textContent=t||'반과 번호를 먼저 골라 주세요';$('#pmechg').textContent=t?'바꾸기':'고르기';if(typeof clsShow==='function')clsShow()}
+// first: 처음 접속(닫기 없이 꼭 고르게 함)
+function profile(first){if(modalOpen&&!first){toast('지금 열린 창을 먼저 닫아 주세요');return}
+ const m=store.get('imd.me',{})||{},cl=store.get('imd.cls',''),opt=(arr,v,ph)=>`<option value="">${ph}</option>`+arr.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+ modal(`<h3>${first?'반갑습니다! 내 정보를 골라 주세요':'내 정보 바꾸기'}</h3><div class="pf"><p class="mut">실명 대신 반과 번호로 기록돼요. 결과는 이 정보로 선생님께 제출돼요.</p>
+  <div class="two3"><label>반<select id="pf-c">${opt(CLASSES,cl,'반 고르기')}</select></label><label>번호<select id="pf-n">${opt(NUMS,m.n,'번호 고르기')}</select></label><label>모둠<select id="pf-g">${opt(GROUPS,m.gp,'모둠 없음')}</select></label></div>
+  <p class="err" id="pf-err" style="color:var(--warn);min-height:1.2em;margin:0"></p>
+  <div class="row"><button class="pri" id="pf-ok">${first?'시작하기':'저장'}</button>${first?'<button id="pf-t">교사예요</button>':'<button data-close>취소</button>'}</div></div>`);
+ $('#pf-ok').onclick=()=>{const c=$('#pf-c').value,n=$('#pf-n').value,g=$('#pf-g').value;if(!c||!n){$('#pf-err').textContent='반과 번호를 모두 골라 주세요.';return}
+  store.set('imd.cls',c);store.set('imd.me',{n,gp:g});if(G&&!G.over){G.name=n;G.group=g}closeModal();renderMe();toast(meLabel()+'(으)로 정했어요');if(!$('#v-share').hidden)loadWall()};
+ if(first)$('#pf-t').onclick=()=>{closeModal();location.hash='#teacher'}}
+$('#mebtn').onclick=()=>profile(false);
+
 /* ---------- 자동 제출 (교사의 구글 시트) ---------- */
 // 수업용 기본 수집 주소. 비워 두면 교사용 탭의 「자동 수집 설정」이나 학생용 링크(?api=)로 정한다.
 const DEFAULT_API='https://script.google.com/macros/s/AKfycbw66Yq53v1X6f84jkcLfSx65oNjus-TmxI1XjBm_eDdaIWianIyBlxg46SZN-VUac7Ahw/exec';
-{const p=new URLSearchParams(location.search);if(p.get('class')){store.set('imd.cls',p.get('class').slice(0,20));$('#pcls').value=store.get('imd.cls','')}if(p.get('api')&&/^https:\/\/script\.google\.com\//.test(p.get('api')))store.set('imd.api',p.get('api'))}
+{const p=new URLSearchParams(location.search);if(CLASSES.includes(p.get('class')))store.set('imd.cls',p.get('class'));if(p.get('api')&&/^https:\/\/script\.google\.com\//.test(p.get('api')))store.set('imd.api',p.get('api'))}
 // 시연용 기본 교사 키 (실제 수업에서는 Apps Script의 TEACHER_KEY와 함께 바꾸세요)
 const DEFAULT_KEY='1234';
 const teacherKey=()=>String(store.get('imd.tkey','')||DEFAULT_KEY);
@@ -858,7 +906,7 @@ $('#tload').onclick=async()=>{const api=apiUrl(),key=teacherKey(),cls=$('#tcls')
 function updLink(){const cls=$('#tcls').value.trim(),api=$('#tapi').value.trim();const u=new URL(location.href.split('#')[0].split('?')[0]);
  if(cls)u.searchParams.set('class',cls);if(api&&api!==DEFAULT_API)u.searchParams.set('api',api);$('#tlink').value=u.toString()}
 function cfgInit(){$('#tapi').value=store.get('imd.api','')||DEFAULT_API;$('#tkey').value=teacherKey();if(!$('#tcls').value)$('#tcls').value=store.get('imd.tcls','')||'';updLink()}
-$('#tcls').addEventListener('input',()=>{store.set('imd.tcls',$('#tcls').value.trim());updLink()});
+$('#tcls').addEventListener('change',()=>{store.set('imd.tcls',$('#tcls').value);updLink()});
 $('#tapi').addEventListener('input',updLink);
 $('#tsavecfg').onclick=()=>{const api=$('#tapi').value.trim();if(api&&!/^https:\/\/script\.google\.com\//.test(api)){$('#tcfgmsg').textContent='웹 앱 URL은 https://script.google.com/ 으로 시작해요.';return}
  store.set('imd.api',api);store.set('imd.tkey',$('#tkey').value);$('#tcfgmsg').textContent='저장했어요.';updLink()};
@@ -981,8 +1029,8 @@ $('#gsave').onclick=()=>{const c=document.createElement('canvas');c.width=abg.wi
 /* ---------- 함께하기: 단어 구름 · 모둠 게시판 (같은 반끼리) ---------- */
 const myCls=()=>String(store.get('imd.cls','')||'');
 let wall=[],wallT=0;
-function clsShow(){const c=myCls();$('#scls').textContent=c?c+'반 친구들과 함께 봐요.':'반을 정하면 같은 반 친구들의 글이 보여요.';$('#sclsbox').hidden=!!c}
-$('#sclsok').onclick=()=>{const v=$('#sclsin').value.trim();if(!v)return;store.set('imd.cls',v);$('#pcls').value=v;clsShow();loadWall()};
+function clsShow(){const c=myCls();$('#scls').textContent=c?c+'반 친구들과 함께 봐요.':'반을 정하면 같은 반 친구들의 글이 보여요.'}
+$('#sclsok').onclick=()=>profile(false);
 async function loadWall(quiet){const c=myCls(),api=apiUrl();if(!c||!api){renderWall();return}
  if(!quiet)$('#swmsg').textContent='불러오는 중…';
  try{const j=await (await fetch(api+'?wall=1&cls='+encodeURIComponent(c))).json();
@@ -1041,6 +1089,7 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
  uiT+=dt;gT+=dt;if(G&&uiT>.2){uiT=0;if(G.inWave)ui()}if(G&&gT>.6){gT=0;if(G.inWave)drawGraph()}
  requestAnimationFrame(loop)}
 route();requestAnimationFrame(loop);
+renderMe();if(!hasMe()&&location.hash!=='#teacher')profile(true);
 window.__imd={BAL,pickQ,getBank,renderHist:()=>renderHist(),get G(){return G},update,startWave,newGame,closeModal};
 }
 </script>
